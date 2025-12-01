@@ -1,0 +1,56 @@
+<odoo>
+    <record id="sale_order_form_view_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.view.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
+                <field name="cost"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <div class="o_row">
+                    <label for="total_cost" string="Total Cost"/>
+                    <field name="total_cost"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="approval_group_ids" widget="many2many_tags" invisible="1" />
+                <field name="approval_template_id" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+                <field name="approval_requested" invisible="0" readonly="1"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="before">
+                <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="approval_state != 'rejected'"/>
+                <widget name="web_ribbon" title="Approved" bg_color="text-bg-success" invisible="approval_state != 'approved'"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Approval" invisible="not approval_template_id">
+                    <field name="approval_line_ids" readonly="1">
+                        <list>
+                            <field name="level"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="approved_user_ids" widget="many2many_tags" optional="show"/>
+                            <field name="rejected_user_ids" widget="many2many_tags" optional="show"/>
+                            <field name="approval_state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="/form/sheet/group" position="inside">
+                <group>
+                    <field name="button_show" invisible="1"/>
+                </group>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="button_request_approval" string="Request Approval" type="object" class="btn btn-primary" invisible="approval_requested or state != 'draft'">
+                </button>
+                <button name="button_reset_approval" string="Reset Approval" type="object" class="btn" invisible="state not in ['draft', 'cancel'] or not approval_requested">
+                </button>
+                <button name="button_approve" string="Approve" type="object" invisible="button_show in ['reject_only', 'none']">
+                </button>
+                <button name="button_reject" string="Reject" type="object" invisible="button_show in ['approve_only', 'none']">
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

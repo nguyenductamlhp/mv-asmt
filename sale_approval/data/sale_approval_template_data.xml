@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="approval_template_3_level" model="sale.approval.template">
+            <field name="name">Approval 3 levels </field>
+            <field name="sequence">10</field>
+            <field name="template_line_ids" eval="[(5, 0, 0),
+                (0, 0, {'level': '1', 'group_ids': [(6, 0, [ref('sales_team.group_sale_salesman_all_leads')])]}),
+                (0, 0, {'level': '2', 'group_ids': [(6, 0, [ref('sales_team.group_sale_manager')])]}),
+                (0, 0, {'level': '3', 'group_ids': [(6, 0, [ref('account.group_account_manager')])]})]"/>
+        </record>
+        <record id="approval_template_1_level" model="sale.approval.template">
+            <field name="name">Approval 1 level </field>
+            <field name="sequence">10</field>
+            <field name="template_line_ids" eval="[(5, 0, 0),
+                (0, 0, {'level': '1', 'group_ids': [(6, 0, [ref('sales_team.group_sale_salesman_all_leads')])]})]"/>
+        </record>
+    </data>
+</odoo>
